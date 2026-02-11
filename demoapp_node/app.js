@@ -1,9 +1,9 @@
 const mysql = require('mysql2');
 
 const connection = mysql.createConnection({
-    host: 'host.docker.internal',
+    host: 'mysqldb',
     user: 'root',
-    password: 'dhruv123',
+    password: 'root',
     database: 'names'
 });
 
