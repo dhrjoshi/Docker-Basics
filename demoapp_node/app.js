@@ -1,7 +1,7 @@
 const mysql = require('mysql2');
 
 const connection = mysql.createConnection({
-    host: 'localhost',
+    host: 'host.docker.internal',
     user: 'root',
     password: 'dhruv123',
     database: 'names'
@@ -46,11 +46,34 @@ function deleteName(name) {
     });
 }
 
+function showNames() {
+    const showAllNamesQuery = `SELECT name FROM character_names`;
+
+    connection.query(showAllNamesQuery, (err, results) => {
+        if (err) {
+            console.log("Error fetching names:", err.message);
+        } else {
+            if (results.length === 0) {
+                console.log("No names found in database.");
+            } else {
+                console.log("Names in database:");
+                results.forEach((row, index) => {
+                    console.log(`${index + 1}. ${row.name}`);
+                });
+            }
+        }
+        connection.end();
+    });
+}
+
 // Run based on argument
 if (action === "add" && name) {
     addName(name);
 } else if (action === "delete" && name) {
     deleteName(name);
-} else {
+} else if(action === "print") {
+    showNames();
+}
+else {
     connection.end();
 }
